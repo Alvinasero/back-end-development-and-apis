@@ -1,0 +1,11 @@
+
+{
+  "name": "prime-number-checker",
+  "version": "1.0.0",
+  "description": "A simple module to check if a number is prime",
+  "main": "index.js",
+  "type": "commonjs",
+  "keywords": ["prime", "math", "number", "checker"],
+  "author": "Alvin Asero",
+  "license": "ISC"
+}

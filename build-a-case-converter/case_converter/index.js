@@ -1,3 +1,5 @@
+const { __esModule } = require("@babel/generator");
+
 function getUpperCase(str) {
   return str.toUpperCase();
 }
@@ -15,3 +17,10 @@ function getProperCase(str) {
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
     .join(" ");
 }
+
+module.exports = {
+    getUpperCase,
+    getLowerCase,
+    getSentenceCase,
+    getProperCase 
+};

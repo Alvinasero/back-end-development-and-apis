@@ -75,10 +75,10 @@ readable.on("end", () => {
   console.log("Done reading");
 });
 
+//const readable = fs.createReadStream("assets/poem.txt")
 const writable = fs.createWriteStream("assets/stream-output.txt");
-writable.write("First chunk\n");
-writable.write("Second chunk\n");
 writable.end();
+readable.pipe(writable);
 
 
 async function main() {

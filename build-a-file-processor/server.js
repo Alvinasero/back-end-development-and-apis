@@ -30,8 +30,6 @@ os.platform();
 os.arch();
 os.hostname();
 
-
-
 console.log(os.totalmem());
 console.log(os.freemem());
 console.log(os.uptime());
@@ -50,7 +48,7 @@ console.log(path.join("assets", "..", "server.js"));
 console.log(path.resolve("assets", "..", "server.js")); 
 
 const parts = path.parse(filePath);
-console.log(parts)
+console.log(parts);
 
 console.log(process.version);
 console.log(process.platform);
@@ -59,27 +57,13 @@ console.log(process.env.NODE_ENV);
 console.log(process.argv); 
 console.log(process.argv[2]); 
 
-
 process.stdout.write("Hello ");
 process.stdout.write("World\n"); // newline only when you add \n
 process.stderr.write("Something went wrong\n");
 
-//const fs = require("fs");
-const readable = fs.createReadStream("assets/poem.txt", { encoding: "utf8" });
-
-readable.on("data", (chunk) => {
-  console.log(chunk);
-});
-
-readable.on("end", () => {
-  console.log("Done reading");
-});
-
-//const readable = fs.createReadStream("assets/poem.txt")
+const readable = fs.createReadStream("assets/poem.txt");
 const writable = fs.createWriteStream("assets/stream-output.txt");
-writable.end();
 readable.pipe(writable);
-
 
 async function main() {
   const data = await fsPromises.readFile("assets/poem.txt", {

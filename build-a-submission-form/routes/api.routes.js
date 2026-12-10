@@ -1,0 +1,20 @@
+import express from "express";
+import apiRouter from "./routes/api.routes.js";
+
+const app = express();
+const port = 3000;
+
+app.use((req, res, next) => {
+  console.log(`${req.method} ${req.url}`);
+  next();
+});
+
+app.get("/", (req, res) => {
+  res.send("Welcome to Camper");
+});
+
+app.use("/api", apiRouter);
+
+app.listen(port, () => {
+  console.log(`Server is running at http://localhost:${port}`);
+});

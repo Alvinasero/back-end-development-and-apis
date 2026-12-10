@@ -21,7 +21,6 @@ app.get("/", (req, res) => {
 app.get("/about", (req, res) => {
   res.send("This Random Joke Server was built with Express.js");
 });
-
 app.listen(port, () => {
   console.log("Server is running on port 3000");
 });

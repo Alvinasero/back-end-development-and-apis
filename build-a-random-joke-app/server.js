@@ -19,7 +19,6 @@ app.get("/", (req, res) => {
 });
 
 app.get("/about", (req, res) => {
-  const randomAbout = about[Math.floor(Math.random() * randomAbout.length)];
   res.send("This Random Joke Server was built with Express.js");
 });
 

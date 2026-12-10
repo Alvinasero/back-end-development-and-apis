@@ -1,18 +1,21 @@
 import express from "express";
-app.use(express.urlencoded({ extended: true }));
-
+import apiRouter from "./routes/api.routes.js";
 
 const app = express();
-const port = 3000;
+const PORT = process.env.PORT || 3000;
+
+app.use(express.urlencoded({ extended: true }));
+app.use("/api", apiRouter);
+
 
 app.get("/", (req, res) => {
   res.send("Welcome to Camper");
 });
 
-app.listen(3000, () => {
-  console.log(`Server is running at http://localhost:${port}`);
+router.get("/crash", (req, res, next) => {
+  next(new Error("Database connection failed."));
 });
-app.use((req, res, next) => {
-    console.log(`${req.method} ${req.url}`);
-    next();
+
+app.listen(PORT, () => {
+  console.log(`Server is listening on port ${PORT}`);
 });
